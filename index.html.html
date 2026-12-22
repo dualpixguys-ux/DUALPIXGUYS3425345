@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DUALPIXGUYS — siti web, menu digitali QR e contenuti social per attività locali.">
+  <meta name="theme-color" content="#090e1b">
+  <title>DUALPIXGUYS — Digital Studio</title>
+  <style>
+    :root{
+      --bg:#090e1b;--surface:#101a2d;--surface2:#14213a;--text:#f4f7ff;
+      --muted:#a9b5ca;--blue:#77aaff;--cyan:#69e0d6;--line:rgba(255,255,255,.12);
+      --max:1120px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,14,27,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.18rem;font-weight:950;letter-spacing:.08em}.brand span{color:var(--blue)}
+    .navlinks{display:flex;gap:25px;color:var(--muted);font-size:.92rem}
+    .navlinks a:hover,.textlink:hover{color:var(--cyan)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:1.1rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:12px;background:linear-gradient(110deg,var(--blue),var(--cyan));color:#08101d;font-weight:850;border:0;cursor:pointer;transition:transform .2s,filter .2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .hero{padding:104px 0 86px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:650px;height:650px;right:-190px;top:-240px;background:radial-gradient(circle,rgba(89,145,255,.22),transparent 68%);pointer-events:none}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;left:-250px;bottom:-260px;background:radial-gradient(circle,rgba(75,220,207,.12),transparent 68%);pointer-events:none}
+    .eyebrow{color:var(--cyan);font-size:.76rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,7.3vw,6rem);line-height:1.01;letter-spacing:-.06em;max-width:900px;margin:20px 0;position:relative}
+    h1 em{font-style:normal;color:var(--blue)}
+    .lead{font-size:1.13rem;color:var(--muted);max-width:670px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .hero-foot{margin-top:42px;color:#8290a9;font-size:.88rem}
+    .hero-card{position:absolute;right:5%;bottom:64px;width:210px;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(16,26,45,.8);box-shadow:0 20px 70px rgba(0,0,0,.25);transform:rotate(5deg)}
+    .hero-card strong{display:block;font-size:1.8rem;letter-spacing:-.05em}.hero-card small{color:var(--muted)}
+    section{padding:82px 0}
+    .section-head{max-width:690px;margin-bottom:36px}
+    h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0 14px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(20,33,58,.92),rgba(16,26,45,.75));min-height:230px}
+    .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(119,170,255,.13);color:var(--cyan);font-size:1.25rem;margin-bottom:20px}
+    h3{margin:0 0 9px;font-size:1.2rem}.card p{margin:0;color:var(--muted);font-size:.96rem}
+    .how{background:linear-gradient(180deg,transparent,rgba(18,30,52,.55),transparent)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;counter-reset:step}
+    .step{padding:23px;border-top:1px solid var(--line);counter-increment:step}
+    .step:before{content:"0" counter(step);display:block;color:var(--cyan);font-weight:900;letter-spacing:.12em;margin-bottom:17px}
+    .step p{color:var(--muted);margin-bottom:0}
+    .portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .project{min-height:250px;border-radius:20px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(119,170,255,.22),transparent 38%),var(--surface)}
+    .project:nth-child(2){background:radial-gradient(circle at 85% 15%,rgba(105,224,214,.18),transparent 38%),var(--surface)}
+    .project .tag{font-size:.75rem;color:var(--cyan);font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .mockup{height:150px;margin:-24px -24px 22px;padding:14px;overflow:hidden;border-bottom:1px solid var(--line);background:#e9e5df;color:#20242d;position:relative}
+    .mock-window{height:100%;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.18);padding:11px}
+    .mock-top{display:flex;justify-content:space-between;align-items:center;font-size:.55rem;font-weight:900;letter-spacing:.08em}
+    .mock-nav{display:flex;gap:8px;color:#777;font-size:.43rem}
+    .mock-hero{margin-top:12px;display:grid;grid-template-columns:1fr .8fr;gap:8px;align-items:center}
+    .mock-title{font-size:1rem;line-height:1.03;font-weight:950;letter-spacing:-.04em}
+    .mock-sub{font-size:.48rem;color:#666;margin-top:5px}
+    .mock-cta{display:inline-block;margin-top:7px;padding:4px 7px;border-radius:4px;background:#20242d;color:white;font-size:.43rem;font-weight:800}
+    .mock-photo{height:76px;border-radius:7px;background:linear-gradient(145deg,#d9b8a5,#795f55 55%,#332c30)}
+    .mock-photo.beauty{background:linear-gradient(145deg,#f3d9d5,#c78f8b 55%,#775b61)}
+    .mock-photo.food{background:linear-gradient(145deg,#e9c98c,#a64f2e 55%,#493324)}
+    .mock-photo.hair{background:linear-gradient(145deg,#d7c3a9,#77604e 55%,#292524)}
+    .mock-photo.fitness{background:linear-gradient(145deg,#b6d6d1,#477b76 55%,#172b35)}
+    .mock-photo.home{background:linear-gradient(145deg,#e5d6b9,#a58d69 55%,#4c463c)}
+    .mock-photo.coffee{background:linear-gradient(145deg,#d7b48a,#96613e 55%,#34271f)}
+    .mock-lines{display:flex;gap:5px;margin-top:9px}.mock-lines i{height:15px;flex:1;border-radius:4px;background:#f0efed}
+    .mock-qr{width:63px;height:63px;margin:9px auto 0;background: repeating-conic-gradient(#20242d 0 25%,#fff 0 50%) 0/12px 12px;border:5px solid white;outline:1px solid #ddd}
+    .mock-menu{text-align:center;font-size:.7rem;font-weight:900;margin-top:7px}
+    .mock-menu-list{font-size:.45rem;color:#555;text-align:center;margin-top:3px}
+    .project h3{font-size:1.55rem;max-width:350px}
+    .project p{color:var(--muted);max-width:420px;margin:0}
+    .demo-note{font-size:.82rem;color:#91a0b9;margin-top:14px}
+    .about-box{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:34px;border-radius:24px;border:1px solid var(--line);background:var(--surface)}
+    .about-box p{color:var(--muted)}
+    .values{display:grid;gap:12px}
+    .value{padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025);font-weight:700}
+    .value span{color:var(--cyan);margin-right:9px}
+    .contact{background:linear-gradient(135deg,rgba(91,145,255,.14),rgba(83,218,206,.08));border-block:1px solid var(--line)}
+    .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .contact-inner p{color:var(--muted);max-width:600px}
+    footer{padding:30px 0;color:#8492aa;font-size:.86rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .textlink{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:850px){.hero-card{display:none}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.about-box{grid-template-columns:1fr}}
+    @media(max-width:640px){
+      .wrap{width:min(var(--max),calc(100% - 30px))}
+      .navlinks{display:none;position:absolute;top:74px;left:0;right:0;padding:18px 22px 22px;background:#0d1527;border-bottom:1px solid var(--line);flex-direction:column;gap:15px}
+      .navlinks.open{display:flex}.menu-btn{display:block}
+      nav>.btn{display:none}.hero{padding:78px 0 68px}section{padding:65px 0}
+      .grid,.portfolio-grid{grid-template-columns:1fr}.card{min-height:0}.contact-inner{align-items:flex-start;flex-direction:column}
+      .about-box{padding:24px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Navigazione principale">
+      <a class="brand" href="#home" aria-label="DUALPIXGUYS home">DUALPIX<span>GUYS</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#servizi">Servizi</a><a href="#metodo">Come lavoriamo</a><a href="#portfolio">Esempi</a><a href="#chi-siamo">Chi siamo</a><a href="#contatti">Contatti</a>
+      </div>
+      <a class="btn" href="#contatti">Parliamone</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Apri menu" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow">Digital studio · Milano</div>
+      <h1>La tua attività.<br><em>Una presenza digitale</em><br>che si fa notare.</h1>
+      <p class="lead">Ci occupiamo della creazione di siti web e menu digitali con QR code, oltre a grafiche social: aiutiamo le attività locali a presentarsi online in modo chiaro, curato e moderno.</p>
+      <div class="actions">
+        <a class="btn" href="#contatti">Parliamo del tuo progetto <span aria-hidden="true">→</span></a>
+        <a class="btn secondary" href="#servizi">Scopri i servizi</a>
+      </div>
+      <div class="hero-foot">Progetti digitali semplici, pensati per persone e attività reali.</div>
+      <div class="hero-card" aria-hidden="true"><strong>DUALPIX</strong><small>Due idee. Un progetto digitale.</small></div>
+    </div>
+  </section>
+
+  <section id="servizi">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Cosa facciamo</div>
+        <h2>Gli strumenti giusti per farti trovare e ricordare.</h2>
+        <p>Partiamo dalle esigenze della tua attività e costruiamo una soluzione adatta, senza complicazioni inutili.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>Siti web</h3>
+          <p>Ci occupiamo della creazione di siti web moderni e ottimizzati per smartphone, con informazioni, servizi, contatti e collegamenti ai tuoi canali.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">▦</div>
+          <h3>Menu digitali QR</h3>
+          <p>Creiamo menu digitali consultabili dal telefono tramite QR code, comodi da condividere e semplici da aggiornare.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◈</div>
+          <h3>Grafiche social</h3>
+          <p>Contenuti coordinati per promozioni, novità, prodotti ed eventi, in linea con lo stile della tua attività.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="metodo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Il nostro metodo</div>
+        <h2>Chiaro dall'inizio alla consegna.</h2>
+        <p>Un percorso semplice per capire cosa serve davvero e definire insieme il progetto.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>Ci racconti la tua attività</h3><p>Ascoltiamo le tue esigenze, gli obiettivi e le informazioni che vuoi comunicare ai clienti.</p></article>
+        <article class="step"><h3>Prepariamo una proposta</h3><p>Definiamo insieme contenuti, stile, funzionalità, tempi e un preventivo prima di iniziare.</p></article>
+        <article class="step"><h3>Realizziamo il progetto</h3><p>Creiamo una prima versione, raccogliamo il tuo feedback e concordiamo le modifiche previste.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Esempi di progetto</div>
+        <h2>Idee digitali, costruite con cura.</h2>
+        <p>Una raccolta di concept per mostrare come potremmo progettare la presenza online di attività diverse. Sono esempi creati a scopo dimostrativo.</p>
+      </div>
+      <div class="portfolio-grid">
+        <article class="project">
+          <div class="mockup"><div class="mock-window"><div class="mock-top"><span>ÉCLAT BEAUTY</span><span class="mock-nav">TRATTAMENTI　 LISTINO　 CONTATTI</span></div><div class="mock-hero"><div><div class="mock-title">La bellezza,<br>il tuo momento.</div><div class="mock-sub">Cura e benessere su misura.</div><span class="mock-cta">SCOPRI I TRATTAMENTI</span></div><div class="mock-photo beauty"></div></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+          <div><div class="tag">Concept · Estetista</div><h3>Beauty studio</h3><p>Un sito elegante con trattamenti, listino, galleria, orari e pulsante per chiedere informazioni o prenotare.</p></div>
+          <div class="demo-note">Progetto dimostrativo — attività e contenuti di fantasia.</div>
+        </article>
+        <article class="project">
+          <div class="mockup"><div class="mock-window"><div class="mock-top"><span>TRATTORIA 27</span><span class="mock-nav">HOME　 MENU　 DOVE SIAMO</span></div><div class="mock-hero"><div><div class="mock-title">Sapori<br>autentici.</div><div class="mock-sub">La cucina italiana, ogni giorno.</div><span class="mock-cta">VEDI IL MENU</span></div><div class="mock-photo food"></div></div><div class="mock-menu">MENU DIGITALE</div><div class="mock-menu-list">Antipasti · Primi · Secondi · Dessert</div><div class="mock-qr" aria-label="Illustrazione decorativa di QR code"></div></div></div>
+          <div><div class="tag">Concept · Ristorante</div><h3>Menu a portata di QR</h3><p>Una pagina per presentare il locale, mostrare menu e specialità, indicare orari, posizione e contatti.</p></div>
+          <div class="demo-note">Progetto dimostrativo — attività e contenuti di fantasia.</div>
+        </article>
+        <article class="project">
+          <div class="mockup"><div class="mock-window"><div class="mock-top"><span>STUDIO CAPELLI</span><span class="mock-nav">SERVIZI　 GALLERY　 PRENOTA</span></div><div class="mock-hero"><div><div class="mock-title">Il tuo stile.<br>La tua firma.</div><div class="mock-sub">Taglio, colore e creatività.</div><span class="mock-cta">SCOPRI LO STUDIO</span></div><div class="mock-photo hair"></div></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+          <div><div class="tag">Concept · Parrucchiere</div><h3>Hair studio</h3><p>Un design moderno per presentare tagli, servizi, prezzi indicativi, lavori e richieste di appuntamento.</p></div>
+          <div class="demo-note">Progetto dimostrativo — attività e contenuti di fantasia.</div>
+        </article>
+        <article class="project">
+          <div class="mockup"><div class="mock-window"><div class="mock-top"><span>FORMA CLUB</span><span class="mock-nav">CORSI　 ORARI　 CONTATTI</span></div><div class="mock-hero"><div><div class="mock-title">Allenati<br>con energia.</div><div class="mock-sub">Il tuo percorso inizia qui.</div><span class="mock-cta">SCOPRI I CORSI</span></div><div class="mock-photo fitness"></div></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+          <div><div class="tag">Concept · Palestra</div><h3>Fitness club</h3><p>Una vetrina digitale con corsi, orari, informazioni sugli istruttori e contatti per una prova.</p></div>
+          <div class="demo-note">Progetto dimostrativo — attività e contenuti di fantasia.</div>
+        </article>
+        <article class="project">
+          <div class="mockup"><div class="mock-window"><div class="mock-top"><span>CASA CHIARA</span><span class="mock-nav">VENDITA　 AFFITTO　 AGENZIA</span></div><div class="mock-hero"><div><div class="mock-title">Trova il posto<br>giusto per te.</div><div class="mock-sub">Case da vivere, storie da iniziare.</div><span class="mock-cta">VEDI GLI IMMOBILI</span></div><div class="mock-photo home"></div></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+          <div><div class="tag">Concept · Immobiliare</div><h3>Real estate</h3><p>Una pagina chiara per presentare l'agenzia, valorizzare gli immobili e raccogliere richieste di informazioni.</p></div>
+          <div class="demo-note">Progetto dimostrativo — attività e contenuti di fantasia.</div>
+        </article>
+        <article class="project">
+          <div class="mockup"><div class="mock-window"><div class="mock-top"><span>CAFFÈ CENTRALE</span><span class="mock-nav">CAFFÈ　 COLAZIONI　 ORARI</span></div><div class="mock-hero"><div><div class="mock-title">Un buon giorno<br>comincia qui.</div><div class="mock-sub">Caffè, dolci e pause felici.</div><span class="mock-cta">SCOPRI IL LOCALE</span></div><div class="mock-photo coffee"></div></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+          <div><div class="tag">Concept · Bar e caffetteria</div><h3>Coffee corner</h3><p>Una presenza online semplice con prodotti, colazioni, orari, posizione e collegamenti ai social.</p></div>
+          <div class="demo-note">Progetto dimostrativo — attività e contenuti di fantasia.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="chi-siamo">
+    <div class="wrap">
+      <div class="about-box">
+        <div>
+          <div class="eyebrow">Chi siamo</div>
+          <h2>Due ragazzi, una passione per il digitale.</h2>
+          <p>DUALPIXGUYS è un progetto creativo nato dalla passione per tecnologia, design e comunicazione online. Lavoriamo per trasformare idee e informazioni in esperienze digitali semplici da usare.</p>
+          <p>Stiamo costruendo il nostro portfolio e affrontiamo ogni progetto con curiosità, attenzione e voglia di migliorare.</p>
+        </div>
+        <div class="values">
+          <div class="value"><span>01</span> Comunicazione semplice</div>
+          <div class="value"><span>02</span> Design pulito e responsive</div>
+          <div class="value"><span>03</span> Proposte chiare e concordate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contatti">
+    <div class="wrap contact-inner">
+      <div>
+        <div class="eyebrow">Contatti</div>
+        <h2>Hai un'idea? Parliamone.</h2>
+        <p>Raccontaci brevemente la tua attività e cosa vorresti migliorare. Possiamo preparare una prima idea da discutere insieme.</p>
+        <p class="demo-note">Per informazioni sui nostri progetti, scriveteci via email. Gli accordi e gli eventuali pagamenti vengono gestiti con il supporto dei nostri genitori.</p>
+      </div>
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=dualpixguys%40gmail.com&su=Richiesta%20informazioni%20DUALPIXGUYS" target="_blank" rel="noopener noreferrer">Scrivici via email <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div><strong>DUALPIXGUYS</strong> · Digital Studio</div>
+    <div>Milano, Italia · <span id="year"></span></div>
+  </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navlinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navlinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
